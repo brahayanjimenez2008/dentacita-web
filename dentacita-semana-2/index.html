@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DentaCita — Gestión de Citas Odontológicas (Semana II)</title>
+  <title>DentaCita — Gestión de Citas Odontológicas (Semana III)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,6 +29,9 @@
         <button class="nav-link" data-nav="mis-citas">Mis Citas</button>
         <button class="nav-link" data-nav="clinica">Clínica</button>
       </nav>
+
+      <!-- Indicador de acceso sin registro previo (HU-07 / RF-01) -->
+      <div id="session-pill-container" class="session-pill-wrap"></div>
     </div>
   </header>
 
@@ -38,12 +41,15 @@
   <!-- Pie discreto para entorno de pruebas -->
   <footer class="app-footer">
     <div class="container footer-inner">
-      <span>DentaCita · MVP Semana II (HU-01 a HU-06) · Clínica DentaCita, Santiago de los Caballeros</span>
-      <button type="button" id="btn-reset-demo" class="link-muted">Restaurar datos de prueba</button>
+      <span>DentaCita · Semana III (HU-07 a HU-11 · RF-01 a RF-05 · RNF-01 a RNF-05) · Clínica DentaCita</span>
+      <div class="footer-actions">
+        <span id="perf-metric-footer" class="perf-badge" title="RNF-01: Tiempo de respuesta objetivo <= 2.0 s">RNF-01: -- ms</span>
+        <button type="button" id="btn-reset-demo" class="link-muted">Restaurar datos de prueba</button>
+      </div>
     </div>
   </footer>
 
-  <!-- Barra de navegación inferior (Móvil, fiel a Figma) -->
+  <!-- Barra de navegación inferior (Móvil, fiel a Figma, responsive desde 360px) -->
   <nav class="bottom-nav" aria-label="Navegación móvil">
     <button class="bottom-nav-item active" data-nav="inicio">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -78,25 +84,14 @@
     </button>
   </nav>
 
-  <!-- Modal de confirmación para cancelar cita (HU-05) -->
+  <!-- Modal de confirmación / bloqueo 12h para cancelar o reprogramar cita (HU-05 + HU-10 / RF-04) -->
   <div id="cancel-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-icon-danger" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-      </div>
-      <h3 id="modal-title" class="modal-title">¿Cancelar esta cita?</h3>
-      <p id="modal-description" class="modal-text">
-        Al cancelar, este horario se liberará automáticamente en la agenda para otros pacientes.
-      </p>
-      <div class="modal-actions">
-        <button type="button" id="btn-modal-keep" class="btn btn-outline-neutral">Mantener cita</button>
-        <button type="button" id="btn-modal-confirm-cancel" class="btn btn-danger-solid">Sí, cancelar cita</button>
-      </div>
-    </div>
+    <div class="modal-card" id="cancel-modal-content"></div>
+  </div>
+
+  <!-- Modal de vista previa de recordatorio 24h (HU-08 / RF-02) -->
+  <div id="reminder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+    <div class="modal-card modal-card-wide" id="reminder-modal-content"></div>
   </div>
 
   <!-- Toast de notificaciones -->

@@ -1,6 +1,12 @@
 /* =========================================================
-   DentaCita — Estilos Base (Semana II)
-   Basado fielmente en el prototipo de Figma
+   DentaCita — Estilos Semana III
+   Mantiene la fidelidad visual de Figma e integra:
+   - Barra de progreso de 3 pasos (HU-11 / RF-05)
+   - Selector de especialistas con perfil breve (HU-09 / RF-03)
+   - Validación en tiempo real y verificación OTP 6 dígitos (HU-07 / RF-01)
+   - Política de 12 horas y bloqueo con recepción (HU-10 / RF-04)
+   - Descarga .ics y recordatorio 24h (HU-08 / RF-02)
+   - Diseño 100% responsive desde 360px sin scroll horizontal (RNF-03)
    ========================================================= */
 
 :root {
@@ -21,6 +27,7 @@
   --green: #1e9e5a;
   --green-bright: #26a269;
   --green-soft: #e7f8ef;
+  --green-border: #b7ebc8;
 
   --red: #dc2626;
   --red-soft: #fef2f2;
@@ -28,6 +35,7 @@
 
   --amber: #b45309;
   --amber-soft: #fef3c7;
+  --amber-border: #fcd34d;
 
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -52,6 +60,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body {
@@ -87,13 +96,15 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -122,13 +133,13 @@ textarea {
 .top-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nav-link {
   background: transparent;
   border: none;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   font-size: 0.92rem;
   font-weight: 600;
@@ -147,10 +158,55 @@ textarea {
   color: var(--primary);
 }
 
+/* Indicador de sesión / consulta libre (HU-07) */
+.session-pill-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.session-pill:hover {
+  border-color: var(--primary-soft-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.session-pill.verified {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.session-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.session-pill.verified .session-dot {
+  background: var(--green-bright);
+}
+
 /* ================= MAIN ================= */
 .main-content {
   flex: 1;
-  padding: 30px 0 64px;
+  padding: 28px 0 64px;
 }
 
 /* Breadcrumbs */
@@ -159,9 +215,9 @@ textarea {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .breadcrumb button {
@@ -183,13 +239,121 @@ textarea {
   font-weight: 600;
 }
 
+/* ================= WIZARD STEPPER 3 PASOS (HU-11 / RF-05) ================= */
+.wizard-stepper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.stepper-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.stepper-step-badge {
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.stepper-security-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.77rem;
+}
+
+.stepper-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.stepper-item.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--text-dark);
+}
+
+.stepper-item.done {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.stepper-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepper-item.active .stepper-num {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.stepper-item.done .stepper-num {
+  background: var(--green-bright);
+  color: #ffffff;
+}
+
+.stepper-label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stepper-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stepper-item.done .stepper-sub {
+  color: var(--green);
+}
+
 /* Page Header */
 .page-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .eyebrow {
@@ -204,7 +368,7 @@ textarea {
 
 .page-title {
   margin: 0 0 6px;
-  font-size: 1.9rem;
+  font-size: 1.85rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--text-dark);
@@ -212,7 +376,7 @@ textarea {
 
 .page-subtitle {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
 }
 
@@ -223,13 +387,14 @@ textarea {
   justify-content: center;
   gap: 8px;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 11px 20px;
+  padding: 11px 18px;
   cursor: pointer;
   border: 1px solid transparent;
   transition: all 0.16s ease;
   text-decoration: none;
+  text-align: center;
 }
 
 .btn-primary {
@@ -247,6 +412,18 @@ textarea {
   opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
+  transform: none;
+}
+
+.btn-green {
+  background: var(--green-bright);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(38, 162, 105, 0.24);
+}
+
+.btn-green:hover:not(:disabled) {
+  background: var(--green);
+  transform: translateY(-1px);
 }
 
 .btn-outline-primary {
@@ -255,7 +432,7 @@ textarea {
   border-color: var(--primary-soft-border);
 }
 
-.btn-outline-primary:hover {
+.btn-outline-primary:hover:not(:disabled) {
   background: var(--primary-soft);
   border-color: var(--primary);
 }
@@ -266,7 +443,7 @@ textarea {
   border-color: var(--red-border);
 }
 
-.btn-outline-danger:hover {
+.btn-outline-danger:hover:not(:disabled) {
   background: var(--red-soft);
   border-color: var(--red);
 }
@@ -277,7 +454,7 @@ textarea {
   border-color: var(--border-input);
 }
 
-.btn-outline-neutral:hover {
+.btn-outline-neutral:hover:not(:disabled) {
   background: #f8fafc;
 }
 
@@ -301,9 +478,21 @@ textarea {
   background: var(--red-soft);
 }
 
+.btn-locked {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+
+.btn-locked:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
 .btn-sm {
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  padding: 8px 13px;
+  font-size: 0.83rem;
 }
 
 .btn-block {
@@ -324,13 +513,41 @@ textarea {
   text-decoration: underline;
 }
 
-/* ================= CARDS & LAYOUT ================= */
+/* ================= CARDS & ALERTS ================= */
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 22px 24px;
   box-shadow: var(--shadow-card);
+}
+
+.info-banner {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
+  color: var(--text-dark);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+
+.policy-banner {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #78350f;
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
 
 .section-header {
@@ -354,7 +571,7 @@ textarea {
   color: var(--text-muted);
 }
 
-/* ================= HOME (HU-04) ================= */
+/* ================= HOME (HU-04 + HU-07 + HU-10) ================= */
 .home-grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
@@ -373,8 +590,10 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -408,7 +627,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .date-box {
@@ -454,8 +673,8 @@ textarea {
 .appt-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  font-size: 0.86rem;
+  gap: 14px;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
@@ -467,14 +686,39 @@ textarea {
 
 .meta-item svg {
   color: var(--primary);
+  flex-shrink: 0;
+}
+
+.policy-inline-warn {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #78350f;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.81rem;
+  line-height: 1.4;
+  margin-bottom: 14px;
 }
 
 .appt-actions-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.appt-extra-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
 /* Stat card & Doctor card */
@@ -528,6 +772,11 @@ textarea {
   color: #7c3aed;
 }
 
+.icon-badge-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
 .progress-track {
   width: 100%;
   height: 6px;
@@ -565,6 +814,8 @@ textarea {
   border-radius: 50%;
   background: var(--primary-soft);
   color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -696,7 +947,7 @@ textarea {
 .search-box {
   position: relative;
   flex: 1;
-  min-width: 240px;
+  min-width: 220px;
   max-width: 380px;
 }
 
@@ -805,7 +1056,7 @@ textarea {
 .price-badge {
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   padding: 5px 11px;
   border-radius: 999px;
@@ -822,17 +1073,112 @@ textarea {
 .service-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  font-size: 0.84rem;
+  gap: 14px;
+  font-size: 0.83rem;
   color: var(--text-body);
   padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
 }
 
-/* ================= CALENDARIO Y HORARIO (HU-02) ================= */
+/* ================= ESPECIALISTAS (HU-09 / RF-03) ================= */
+.specialist-section {
+  margin-bottom: 22px;
+}
+
+.specialist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.specialist-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.specialist-card:hover {
+  border-color: var(--primary-soft-border);
+  box-shadow: var(--shadow-hover);
+}
+
+.specialist-card.selected {
+  border-color: var(--primary);
+  background: #f5faff;
+  box-shadow: 0 0 0 3px rgba(24, 132, 243, 0.12);
+}
+
+.specialist-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.specialist-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.specialist-name {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.specialist-spec {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.specialist-bio {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.specialist-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-body);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.avail-chip {
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.avail-chip.zero {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* ================= CALENDARIO Y HORARIO (HU-02 + HU-09) ================= */
 .reschedule-banner {
   background: var(--amber-soft);
-  border: 1px solid #fcd34d;
+  border: 1px solid var(--amber-border);
   color: var(--amber);
   border-radius: var(--radius-md);
   padding: 13px 18px;
@@ -840,8 +1186,9 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
 }
 
@@ -906,8 +1253,8 @@ textarea {
 }
 
 .cal-day {
-  width: 42px;
-  height: 46px;
+  width: 40px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -916,7 +1263,7 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-dark);
   cursor: pointer;
@@ -970,18 +1317,26 @@ textarea {
 .calendar-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 22px;
-  padding-top: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .legend-dot {
@@ -1000,6 +1355,15 @@ textarea {
 
 .legend-dot.full {
   background: #ef4444;
+}
+
+.perf-inline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 
 .calendar-side {
@@ -1037,11 +1401,12 @@ textarea {
 
 .chosen-service-sub {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-muted);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .slots-heading {
@@ -1051,8 +1416,8 @@ textarea {
 }
 
 .slots-date-label {
-  margin: 0 0 16px;
-  font-size: 0.86rem;
+  margin: 0 0 14px;
+  font-size: 0.85rem;
   color: var(--text-muted);
   text-transform: capitalize;
 }
@@ -1069,15 +1434,15 @@ textarea {
 .slots-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 9px;
 }
 
 .slot-btn {
-  padding: 11px 8px;
+  padding: 10px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-input);
   background: var(--bg-surface);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-dark);
   cursor: pointer;
@@ -1121,7 +1486,7 @@ textarea {
 
 .no-slots-alert p {
   margin: 0 0 14px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-body);
 }
 
@@ -1137,7 +1502,7 @@ textarea {
   font-weight: 700;
 }
 
-/* ================= RESUMEN Y CONFIRMACION (HU-03) ================= */
+/* ================= RESUMEN, VALIDACIÓN EN TIEMPO REAL Y OTP (HU-07 + HU-11) ================= */
 .review-layout {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -1150,7 +1515,9 @@ textarea {
 }
 
 .form-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-dark);
@@ -1166,11 +1533,12 @@ textarea {
   width: 100%;
   padding: 11px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-input);
+  border: 1.5px solid var(--border-input);
   font-size: 0.92rem;
   color: var(--text-dark);
   background: var(--bg-surface);
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-control:focus {
@@ -1178,19 +1546,140 @@ textarea {
   box-shadow: 0 0 0 3px rgba(24, 132, 243, 0.14);
 }
 
-textarea.form-control {
-  resize: vertical;
-  min-height: 92px;
+.form-control.is-invalid {
+  border-color: var(--red);
+  background: #fffafa;
 }
 
-/* Pantalla de éxito exacta a Figma */
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.form-control.is-valid {
+  border-color: var(--green-bright);
+}
+
+.field-error {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--red);
+  min-height: 1.1em;
+}
+
+.field-ok {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 86px;
+}
+
+/* Caja de verificación por código de 6 dígitos (RF-01 & RNF-02) */
+.otp-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--primary-soft-border);
+  background: #f5faff;
+}
+
+.otp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.otp-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.otp-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.otp-timer.expired {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.otp-sim-inbox {
+  background: #ffffff;
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+}
+
+.otp-code-display {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.otp-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.otp-input {
+  flex: 1;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  padding: 11px 14px;
+}
+
+.otp-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.79rem;
+}
+
+/* Pantalla de éxito exacta a Figma + Botón .ics y Recordatorio 24h (HU-08 / RF-02) */
 .confirmation-card {
-  max-width: 560px;
-  margin: 12px auto 0;
+  max-width: 590px;
+  margin: 8px auto 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 20px;
-  padding: 36px 34px;
+  padding: 34px 32px;
   box-shadow: var(--shadow-card);
   text-align: center;
 }
@@ -1201,7 +1690,7 @@ textarea.form-control {
   border-radius: 50%;
   background: var(--green-bright);
   color: #ffffff;
-  margin: 0 auto 20px;
+  margin: 0 auto 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1210,15 +1699,42 @@ textarea.form-control {
 
 .confirmation-card h2 {
   margin: 0 0 8px;
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 800;
   color: var(--text-dark);
 }
 
 .confirm-subtitle {
-  margin: 0 0 24px;
-  font-size: 0.92rem;
+  margin: 0 0 20px;
+  font-size: 0.91rem;
   color: var(--text-muted);
+}
+
+.reminder-scheduled-box {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reminder-scheduled-box strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--green);
+  margin-bottom: 3px;
+}
+
+.reminder-scheduled-box p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-body);
 }
 
 .confirm-summary-box {
@@ -1226,14 +1742,14 @@ textarea.form-control {
   border-radius: var(--radius-md);
   padding: 6px 20px;
   text-align: left;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .summary-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1243,16 +1759,23 @@ textarea.form-control {
 
 .summary-row-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--text-muted);
   margin-bottom: 2px;
 }
 
 .summary-row-value {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 700;
   color: var(--text-dark);
+}
+
+.calendar-export-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .confirm-actions {
@@ -1261,12 +1784,12 @@ textarea.form-control {
   gap: 12px;
 }
 
-/* ================= MIS CITAS (HU-05 y HU-06) ================= */
+/* ================= MIS CITAS (HU-05, HU-06, HU-08, HU-10) ================= */
 .tabs-bar {
   display: flex;
   gap: 24px;
   border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .tab-btn {
@@ -1303,11 +1826,15 @@ textarea.form-control {
   flex-direction: column;
 }
 
+.appointment-card.locked-12h {
+  border-color: var(--amber-border);
+}
+
 .appt-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1326,7 +1853,7 @@ textarea.form-control {
 
 .appt-card-datetime {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -1334,9 +1861,9 @@ textarea.form-control {
 }
 
 .status-pill {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -1359,9 +1886,16 @@ textarea.form-control {
 .appt-card-doc {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 0;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.appt-card-doc-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 
 .appt-card-doc-label {
@@ -1372,33 +1906,55 @@ textarea.form-control {
 
 .appt-card-doc-name {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   font-weight: 600;
   color: var(--text-dark);
 }
 
 .appt-card-note {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--text-muted);
   background: #f8fafc;
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 8px 11px;
   margin-top: 12px;
+}
+
+.appt-card-reminder {
+  font-size: 0.78rem;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 8px;
+  padding: 7px 11px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .appt-card-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   padding-top: 14px;
   margin-top: auto;
+}
+
+.appt-card-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
 
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 40px 24px;
+  padding: 38px 22px;
   background: var(--bg-surface);
   border: 1px dashed var(--border-input);
   border-radius: var(--radius-lg);
@@ -1411,7 +1967,7 @@ textarea.form-control {
 
 .empty-state p {
   margin: 0 0 18px;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
 }
 
@@ -1443,14 +1999,14 @@ textarea.form-control {
 
 .info-list-item p {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   line-height: 1.45;
 }
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -1458,22 +2014,27 @@ textarea.form-control {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(13, 37, 63, 0.45);
+  background: rgba(13, 37, 63, 0.48);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   z-index: 100;
 }
 
 .modal-card {
   background: var(--bg-surface);
   border-radius: 18px;
-  max-width: 410px;
+  max-width: 430px;
   width: 100%;
   padding: 26px;
   text-align: center;
-  box-shadow: 0 20px 48px rgba(13, 37, 63, 0.22);
+  box-shadow: 0 20px 48px rgba(13, 37, 63, 0.24);
+}
+
+.modal-card-wide {
+  max-width: 500px;
+  text-align: left;
 }
 
 .modal-icon-danger {
@@ -1488,6 +2049,18 @@ textarea.form-control {
   justify-content: center;
 }
 
+.modal-icon-amber {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--amber);
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .modal-title {
   margin: 0 0 8px;
   font-size: 1.15rem;
@@ -1495,16 +2068,45 @@ textarea.form-control {
 }
 
 .modal-text {
-  margin: 0 0 22px;
-  font-size: 0.9rem;
+  margin: 0 0 18px;
+  font-size: 0.89rem;
   color: var(--text-muted);
   line-height: 1.5;
+}
+
+.reception-call-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.reception-call-box strong {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--primary);
+  margin-top: 3px;
 }
 
 .modal-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.email-preview-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 14px 0 18px;
+}
+
+.email-preview-card p {
+  margin: 0 0 8px;
 }
 
 .toast {
@@ -1515,11 +2117,11 @@ textarea.form-control {
   color: #ffffff;
   padding: 13px 18px;
   border-radius: 12px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 500;
   box-shadow: 0 10px 28px rgba(13, 37, 63, 0.28);
   z-index: 120;
-  max-width: 360px;
+  max-width: 380px;
 }
 
 .hidden {
@@ -1530,8 +2132,8 @@ textarea.form-control {
 .app-footer {
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface);
-  padding: 16px 0;
-  font-size: 0.8rem;
+  padding: 15px 0;
+  font-size: 0.79rem;
   color: var(--text-muted);
 }
 
@@ -1543,11 +2145,27 @@ textarea.form-control {
   flex-wrap: wrap;
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.perf-badge {
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+
 .link-muted {
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -1560,7 +2178,7 @@ textarea.form-control {
   display: none;
 }
 
-/* ================= RESPONSIVE (MÓVIL FIDELIDAD FIGMA) ================= */
+/* ================= RESPONSIVE (DESDE 360 PX — RNF-03) ================= */
 @media (max-width: 860px) {
   .home-grid,
   .calendar-layout,
@@ -1576,7 +2194,7 @@ textarea.form-control {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .top-nav {
@@ -1587,8 +2205,13 @@ textarea.form-control {
     height: 60px;
   }
 
+  .session-pill {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
   .main-content {
-    padding: 20px 0 96px;
+    padding: 18px 0 96px;
   }
 
   .page-header {
@@ -1598,12 +2221,31 @@ textarea.form-control {
   }
 
   .page-title {
-    font-size: 1.55rem;
+    font-size: 1.48rem;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .wizard-stepper {
+    padding: 14px;
+  }
+
+  .stepper-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .appt-actions-row,
-  .confirm-actions {
+  .confirm-actions,
+  .calendar-export-row,
+  .modal-actions {
     grid-template-columns: 1fr;
+  }
+
+  .otp-input-row {
+    flex-direction: column;
   }
 
   .support-banner {
@@ -1612,7 +2254,11 @@ textarea.form-control {
   }
 
   .confirmation-card {
-    padding: 26px 20px;
+    padding: 24px 16px;
+  }
+
+  .confirm-summary-box {
+    padding: 4px 14px;
   }
 
   .app-footer {
@@ -1652,9 +2298,35 @@ textarea.form-control {
   }
 
   .toast {
-    left: 16px;
-    right: 16px;
-    bottom: 80px;
+    left: 14px;
+    right: 14px;
+    bottom: 78px;
     max-width: none;
+  }
+}
+
+/* Ajuste fino para 360px exactos (RNF-03: cero desplazamiento horizontal) */
+@media (max-width: 390px) {
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cal-day {
+    width: 36px;
+    height: 40px;
+    font-size: 0.82rem;
+  }
+
+  .appt-main-info {
+    gap: 12px;
+  }
+
+  .date-box {
+    width: 58px;
+    height: 64px;
+  }
+
+  .brand-text {
+    font-size: 1.08rem;
   }
 }
